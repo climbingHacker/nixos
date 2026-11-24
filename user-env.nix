@@ -32,4 +32,11 @@
       font-awesome
     ];
   };
+
+  # shell aliases
+  environment.shellAliases = {
+  locate = "plocate";
+  rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/";
+};
+
 }
