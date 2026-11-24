@@ -5,7 +5,9 @@
     NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
-
+  environment.systemPackages = with pkgs; [
+    kdePackages.breeze kdePackages.knewstuff kdePackages.plasma-workspace
+  ];
   systemd.user.services.niri = {
     overrideStrategy = "asDropin";
     enableDefaultPath = false;
