@@ -14,25 +14,32 @@
       url = "github:3kh0/slick";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ytm-player.url = "github:peternaame-boop/ytm-player";
+    os-prober-btrfs = {
+      url = "git+https://aur.archlinux.org/os-prober-btrfs?ref=HEAD";
+      flake = false;
+    };
   };
 
   outputs =
-    { self, nixpkgs, niri, slick, ... }:
+    { self, nixpkgs, niri, slick, ytm-player, os-prober-btrfs, ... }:
     {
       nixosConfigurations.mattisburg = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           niri.nixosModules.niri
           ({ pkgs, ... }: {
-            nixpkgs.overlays = [ niri.overlays.niri ];
+            nixpkgs.overlays = [ niri.overlays.niri ytm-player.overlays.default (import ./os-prober-btrfs.nix os-prober-btrfs) ];
             programs.niri = {
               enable = true;
               package = pkgs.niri-unstable;   # main
             };
             environment.systemPackages = [
               slick.packages.${pkgs.stdenv.hostPlatform.system}.default
+              pkgs.ytm-player
             ];
           })
+
 
           ./configuration.nix
         ];
