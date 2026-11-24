@@ -1,11 +1,15 @@
   { config, lib, pkgs, ... }:
 {
-  systemd.user.services.niri.enableDefaultPath = false;
-  
+
   environment.sessionVariables = {
-  NIXOS_OZONE_WL = "1";
-  ELECTRON_OZONE_PLATFORM_HINT = "wayland";
-};
+    NIXOS_OZONE_WL = "1";
+    ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+  };
+
+  systemd.user.services.niri = {
+    overrideStrategy = "asDropin";
+    enableDefaultPath = false;
+  };
   fonts = {
     enableDefaultPackages = true;
     packages = with pkgs; [

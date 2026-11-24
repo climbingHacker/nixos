@@ -17,12 +17,6 @@
     ./services.nix
   ];
 
-  systemd.user.services.niri.enableDefaultPath = false;
-
-  environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-    ELECTRON_OZONE_PLATFORM_HINT = "wayland";
-  };
 
   networking.hostName = "mattisburg"; # Define your hostname.
 
