@@ -38,42 +38,11 @@
     "nix-command"
     "flakes"
   ];
-
-  # Enable plasma-login-Manager and niri
-  programs.niri.enable = true;
-  services.displayManager.plasma-login-manager.enable = true;
-
+  
   fonts.fontconfig = {
     enable = true;
 
-    defaultFonts = {
-      sansSerif = [
-        "Noto Sans"
-        "Noto Sans CJK JP" # Or CJK SC / TC / KR depending on preferred script
-        "DejaVu Sans"
-        "Noto Color Emoji"
-      ];
 
-      serif = [
-        "Noto Serif"
-        "Noto Serif CJK JP"
-        "DejaVu Serif"
-        "Noto Color Emoji"
-      ];
-
-      monospace = [
-        "JetBrainsMono Nerd Font"
-        "FiraCode Nerd Font"
-        "Noto Sans Mono CJK JP"
-        "DejaVu Sans Mono"
-        "Noto Color Emoji"
-      ];
-
-      emoji = [
-        "Noto Color Emoji"
-      ];
-    };
-  };
 
   # Enable CUPS to print documents.
   # services.printing.enable = true;
@@ -86,8 +55,7 @@
   #   pulse.enable = true;
   # };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  services.libinput.enable = true;
+  
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   programs.zsh.enable = true;
