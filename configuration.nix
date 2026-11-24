@@ -99,6 +99,15 @@
       tree
     ];
   };
+  security.sudo.extraRules= [
+  {  users = [ "mika" ];
+    commands = [
+       { command = "ALL" ;
+         options= [ "NOPASSWD" ]; 
+      }
+    ];
+  }
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
