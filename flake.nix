@@ -1,0 +1,41 @@
+{
+  description = "NixOS configuration for mattisburg (nixos-unstable)";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    # maintained fork of sodiboo/niri-flake: libdisplay-info assert fixed,
+    # tracks github:niri-wm/niri main, own binary cache
+    niri = {
+      url = "github:epireyn/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    slick = {
+      url = "github:3kh0/slick";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs =
+    { self, nixpkgs, niri, slick, ... }:
+    {
+      nixosConfigurations.mattisburg = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          niri.nixosModules.niri
+          ({ pkgs, ... }: {
+            nixpkgs.overlays = [ niri.overlays.niri ];
+            programs.niri = {
+              enable = true;
+              package = pkgs.niri-unstable;   # main
+            };
+            environment.systemPackages = [
+              slick.packages.${pkgs.stdenv.hostPlatform.system}.default
+            ];
+          })
+
+          ./configuration.nix
+        ];
+      };
+    };
+}

@@ -1,0 +1,29 @@
+  { config, lib, pkgs, ... }:
+{
+  systemd.user.services.niri.enableDefaultPath = false;
+  
+  environment.sessionVariables = {
+  NIXOS_OZONE_WL = "1";
+  ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+};
+  fonts = {
+    enableDefaultPackages = true;
+    packages = with pkgs; [
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
+      noto-fonts-color-emoji
+      dejavu_fonts
+      liberation_ttf
+      ttf-bitstream-vera
+      fira-code
+      fira-code-symbols
+      fira-sans
+      nerd-fonts.fira-code
+      nerd-fonts.jetbrains-mono
+      open-sans
+      cantarell-fonts
+      font-awesome
+    ];
+  };
+}
