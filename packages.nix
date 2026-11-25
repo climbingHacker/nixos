@@ -12,8 +12,8 @@
     # Basic utilities
     alacritty kdePackages.dolphin firefox kdePackages.kate keepassxc calibre
     # Development/Making
-    vscodium emacs obs-studio orca-slicer git nixfmt ripgrep freecad kicad
-    
+    vscodium emacs obs-studio orca-slicer git nixfmt ripgrep freecad kicad wakatime-cli
+     
     # Communication
     element-desktop slack thunderbird
   ];
