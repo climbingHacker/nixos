@@ -21,7 +21,7 @@
               aurorae
           plasma-browser-integration
           plasma-workspace-wallpapers
-          konsoles
+          konsole
           (lib.getBin qttools) # Expose qdbus in PATH
           ark
           elisa
@@ -57,7 +57,8 @@
       font-awesome
     ];
   };
-
+  fonts.fontconfig = {
+    enable = true;
     defaultFonts = {
       sansSerif = [
         "Noto Sans"

@@ -38,11 +38,6 @@
     "nix-command"
     "flakes"
   ];
-  
-  fonts.fontconfig = {
-    enable = true;
-
-
 
   # Enable CUPS to print documents.
   # services.printing.enable = true;
@@ -54,6 +49,10 @@
   #   enable = true;
   #   pulse.enable = true;
   # };
+hardware.bluetooth = {
+  enable = true;
+  powerOnBoot = true;
+};
 
   
 
