@@ -8,6 +8,14 @@
   environment.systemPackages = with pkgs; [
     kdePackages.breeze kdePackages.knewstuff kdePackages.plasma-workspace
   ];
+  xdg.portal = {
+  enable = true;
+  extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde pkgs.xdg-desktop-portal-gtk ];
+  config.niri = {
+    "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+  };
+};
+
   systemd.user.services.niri = {
     overrideStrategy = "asDropin";
     enableDefaultPath = false;
