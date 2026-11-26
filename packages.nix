@@ -5,7 +5,7 @@
   environment.systemPackages = with pkgs; [
     wget curl
     # shell utilities
-    zsh hyfetch fastfetch fzf direnv plocate
+    zsh hyfetch fastfetch fzf direnv
     # Desktop Environment
     kdePackages.kwallet kdePackages.systemsettings kdePackages.plasma-login-manager kdePackages.xdg-desktop-portal-kde cliphist
     waybar wl-clipboard hyprlock grim swappy rofi
@@ -15,7 +15,7 @@
     vscodium emacs obs-studio orca-slicer git nixfmt ripgrep freecad kicad wakatime-cli
      
     # Communication
-    element-desktop slack thunderbird
+    element-desktop thunderbird slack
   ];
   nixpkgs.config.allowUnfree = true;
 
