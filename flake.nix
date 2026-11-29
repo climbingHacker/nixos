@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-master.url = "path:./nixpkgs";
+
 
     # maintained fork of sodiboo/niri-flake: libdisplay-info assert fixed,
     # tracks github:niri-wm/niri main, own binary cache
@@ -22,10 +24,14 @@
   };
 
   outputs =
-    { self, nixpkgs, niri, slick, ytm-player, os-prober-btrfs, ... }:
+    { self, nixpkgs, nixpkgs-master, niri, slick, ytm-player, os-prober-btrfs, ... }:
     {
       nixosConfigurations.mattisburg = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = {
+          nixpkgs-master = nixpkgs-master.legacyPackages.x86_64-linux;
+        };
+
         modules = [
           niri.nixosModules.niri
           ({ pkgs, ... }: {

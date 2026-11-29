@@ -97,7 +97,7 @@
 
   # shell aliases
   environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/";
+    rebuild = "sudo nixos-rebuild switch --flake /etc/nixos?submodules=1";
   };
 
 }

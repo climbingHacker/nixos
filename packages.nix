@@ -1,4 +1,4 @@
- { config, lib, pkgs, ... }:
+ { config, lib, pkgs, nixpkgs-master, ... }:
 {
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -23,7 +23,7 @@
     # Python
     python314 python314Packages.flask python314Packages.ipython
     # Hardware/CAD/3D-Printing
-    freecad kicad orca-slicer
+    freecad kicad nixpkgs-master.orca-slicer jq
     # other stuff
     nixfmt ripgrep git wakatime-cli
   ];
