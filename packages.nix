@@ -10,22 +10,22 @@
     kdePackages.kwallet kdePackages.systemsettings kdePackages.plasma-login-manager kdePackages.xdg-desktop-portal-kde cliphist
     waybar wl-clipboard hyprlock grim swappy rofi
     # Basic utilities
-    alacritty kdePackages.dolphin firefox kdePackages.kate keepassxc calibre obs-studio
+    alacritty kdePackages.dolphin firefox kdePackages.kate keepassxc calibre obs-studio libreoffice-qt go2rtc htop pavucontrol
     # Communication
-    element-desktop thunderbird slack
+    element-desktop thunderbird slack wireguard-tools
 
     ######################
     # Development/Making #
     ######################
 
     # Coding
-    vscodium emacs -cli 
+    vscodium emacs
     # Python
     python314 python314Packages.flask python314Packages.ipython
     # Hardware/CAD/3D-Printing
     freecad kicad orca-slicer
     # other stuff
-    nixfmt ripgrep git wakatime
+    nixfmt ripgrep git wakatime-cli
   ];
   nixpkgs.config.allowUnfree = true;
 
