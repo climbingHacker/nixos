@@ -7,12 +7,12 @@ Personal flake-based NixOS configuration for the host `mattisburg`.
 ```none
 /etc/nixos
 ├── flake.nix                   # Flake inputs and nixosConfigurations.mattisburg
-├── configuration.nix           # Core system, network, Bluetooth, and user settings
-├── hardware-configuration.nix  # Generated hardware, disk, boot, and Wi-Fi setup
+├── configuration.nix           # everything else
+├── hardware-configuration.nix  # Hardware specific config
 ├── packages.nix                # System packages
 ├── services.nix                # Services, firewall, and libinput
-├── user-env.nix                # Kernel modules, portals, desktop, fonts, and aliases
-├── os-prober-btrfs.nix         # Overlay patching os-prober for Btrfs
+├── user-env.nix                # user enviroment like DEs and stuff
+├── os-prober-btrfs.nix         # os prober patching from AUR
 └── README.md
 ```
 
@@ -28,17 +28,13 @@ Personal flake-based NixOS configuration for the host `mattisburg`.
 
 ### `configuration.nix`
 
-Core system settings:
-
 - DNS servers `192.168.188.77`(pi-hole) and `1.1.1.1`
 - NetworkManager
 - Time zone, locale `en`, keymap `de`
 - Bluetooth
 - Flakes and `nix-command` enabled
 - Zsh as default shell;
-- User `mika` in `wheel`
-- Passwordless sudo for `mika`
-- `system.stateVersion = "26.05"`
+- User `mika` with sudo `NOPASSWD`
 
 Desktop, fonts, portals, and session settings live in `user-env.nix`.
 
