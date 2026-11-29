@@ -5,17 +5,33 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
   services.locate.enable = true;
+    services.go2rtc = {
+    enable = true;
+    settings = {
+      streams = {
+        hero9usb = "gopro://172.21.150.51";
+      };
+      api.listen = ":1984";
+      rtsp.listen = ":8554";
+      webrtc.listen = ":8555";
+    };
+  };
+  systemd.services.go2rtc.serviceConfig = {
+    SupplementaryGroups = [ "video" "render" ];
+    DeviceAllow = [ "/dev/dri/renderD128 rw" ];
+  };
   services.syncthing = {
     enable = true;
     openDefaultPorts = true;
     systemService = false;
   };
   systemd.targets.multi-user.wants = [ "syncthing@mika.service" ];
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
+  
   networking.firewall.enable = false;
+
+    boot.extraModulePackages = with config.boot.kernelPackages; [
+    v4l2loopback
+  ];
 
   
   services.blueman.enable = true;
