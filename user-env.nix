@@ -1,16 +1,31 @@
   { config, lib, pkgs, ... }:
 {
+  imports = [
+    ./kde-plasma.nix
+    ./vscode.nix
+  ];
+  vscodium.user = "mika";
+  vscodium.homeDir = "/home/mika";
+  vscodium.extensions = with pkgs.vscode-extensions; [
+    continue.continue
+  ];
+  nixpkgs.latestPackages = [
+    "codium"
+    "vscode-extensions"
+  ];
+
+  security.polkit.enable = true;
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
-  environment.systemPackages = with pkgs; [
-    kdePackages.breeze kdePackages.knewstuff kdePackages.plasma-workspace
-  ];
   xdg.portal = {
   enable = true;
-  extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde pkgs.xdg-desktop-portal-gtk ];
+    extraPortals = [
+      pkgs.kdePackages.xdg-desktop-portal-kde
+      pkgs.xdg-desktop-portal-gtk
+    ];
   config.niri = {
     "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
   };
@@ -23,26 +38,6 @@
 
   # Enable plasma and niri
   programs.niri.enable = true;
-  services.displayManager.plasma-login-manager.enable = true;
-  services.desktopManager.plasma6.enable = true;
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-              aurorae
-          plasma-browser-integration
-          plasma-workspace-wallpapers
-          konsole
-          (lib.getBin qttools) # Expose qdbus in PATH
-          ark
-          elisa
-          gwenview
-          okular
-          kate
-          ktexteditor # provides elevated actions for kate
-          khelpcenter
-          baloo-widgets # baloo information in Dolphin
-          spectacle
-          ffmpegthumbs
-          krdp
-  ];
   
 
   fonts = {
@@ -98,7 +93,6 @@
 
   # shell aliases
   environment.shellAliases = {
-    locate = "plocate";
     rebuild = "sudo nixos-rebuild switch --flake /etc/nixos/";
   };
 
