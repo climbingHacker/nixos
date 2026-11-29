@@ -19,7 +19,7 @@
 
 
   networking.hostName = "mattisburg"; # Define your hostname.
-
+  networking.nameservers = [ "192.168.188.77" "1.1.1.1" ];
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
@@ -45,10 +45,10 @@
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
 hardware.bluetooth = {
   enable = true;
   powerOnBoot = true;
