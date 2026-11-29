@@ -4,15 +4,15 @@ Personal flake-based NixOS configuration for the host `mattisburg`.
 
 ## Repository structure
 
-```
+```none
 /etc/nixos
 ├── flake.nix                   # Flake inputs and nixosConfigurations.mattisburg
-├── flake.lock                  # Pinned input revisions
-├── configuration.nix           # Main system configuration
-├── hardware-configuration.nix  # Generated hardware, disk, and boot setup
+├── configuration.nix           # Core system, network, Bluetooth, and user settings
+├── hardware-configuration.nix  # Generated hardware, disk, boot, and Wi-Fi setup
 ├── packages.nix                # System packages
-├── services.nix                # Enabled services and firewall
-├── user-env.nix                # User session environment and fonts
+├── services.nix                # Services, firewall, and libinput
+├── user-env.nix                # Kernel modules, portals, desktop, fonts, and aliases
+├── os-prober-btrfs.nix         # Overlay patching os-prober for Btrfs
 └── README.md
 ```
 
@@ -20,31 +20,27 @@ Personal flake-based NixOS configuration for the host `mattisburg`.
 
 ### `flake.nix`
 
-Defines the `mattisburg` configuration for `x86_64-linux` and its inputs:
-
-- `nixpkgs` — `nixos-unstable`
-- `niri` — `epireyn/niri-flake`, with `programs.niri.package` set to
-  `pkgs.niri-unstable`
-- `slick` — `3kh0/slick`, installed as a system package
-
-`./configuration.nix` is the only local module imported here; it in turn
-imports the other files.
+- `niri` = `epireyn/niri-flake`
+- `slick` = `3kh0/slick`
+- `ytm-player` = `peternaame-boop/ytm-player`
+- `os-prober-btrfs`  AUR source `os-prober-btrfs.nix`
+- `configuration.nix`
 
 ### `configuration.nix`
 
-General system settings:
+Core system settings:
 
-- Imports `hardware-configuration.nix`, `packages.nix`, `user-env.nix`, and
-  `services.nix`
-- Hostname `mattisburg`, time zone `Europe/Berlin`, locale `en_US.UTF-8`,
-  console keymap `de`
+- DNS servers `192.168.188.77`(pi-hole) and `1.1.1.1`
 - NetworkManager
-- Flakes and `nix-command`
-- niri and Plasma Login Manager
-- Fontconfig defaults (sans-serif, serif, monospace, emoji)
-- libinput
-- Zsh as default shell; user `mika` in `wheel`
+- Time zone, locale `en`, keymap `de`
+- Bluetooth
+- Flakes and `nix-command` enabled
+- Zsh as default shell;
+- User `mika` in `wheel`
+- Passwordless sudo for `mika`
 - `system.stateVersion = "26.05"`
+
+Desktop, fonts, portals, and session settings live in `user-env.nix`.
 
 ### `hardware-configuration.nix`
 
@@ -62,27 +58,30 @@ Generated machine-specific setup:
 
 ### `packages.nix`
 
-System packages, grouped by purpose:
-
-- Shell utilities: Zsh, fastfetch, fzf, direnv
-- Desktop: KDE wallet/settings/login manager, xdg-desktop-portal-kde,
-  cliphist, Waybar, wl-clipboard, hyprlock, grim, swappy, Rofi
-- Applications: Alacritty, Dolphin, Firefox, Kate, KeePassXC, Calibre,
-  opencode
-- Development/creation: VS Codium, Emacs, OBS Studio, OrcaSlicer, Git,
-  nixfmt, ripgrep
-- Communication: Element, Slack, Thunderbird
-
-Also sets `nixpkgs.config.allowUnfree = true`.
+- System packages, grouped by purpose
+- `nixpkgs.config.allowUnfree = true`.
 
 ### `services.nix`
 
-- Enables OpenSSH
-- Disables the firewall
-
+- OpenSSH and `locate`
+- go2rtc with GoPro
+- Syncthing user service  `mika`
+- Disable firewall
+- Enables Blueman and touchpad support
+  
 ### `user-env.nix`
 
-- Session variables `NIXOS_OZONE_WL` and `ELECTRON_OZONE_PLATFORM_HINT`
-- niri systemd user service drop-in
-- Font packages (Noto, DejaVu, Liberation, Fira Code, JetBrains Mono Nerd
-  Font, Font Awesome, and others)
+- `v4l2loopback` for OBS
+- polkit
+- `NIXOS_OZONE_WL` and `ELECTRON_OZONE_PLATFORM_HINT` for electro
+- XDG desktop portals (KDE and GTK), with GTK handling the file chooser
+  under niri
+- niri 
+- Plasma 6 `kde-plasma.nix`
+- Font config imported from arch 
+- Shell aliases
+
+### `os-prober-btrfs.nix`
+
+AUR `os-prober-btrfs` patches applied on nix,
+to detect Btrfs installations.
