@@ -21,24 +21,28 @@
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
   xdg.portal = {
-  enable = true;
+    enable = true;
     extraPortals = [
       pkgs.kdePackages.xdg-desktop-portal-kde
       pkgs.xdg-desktop-portal-gtk
     ];
-  config.niri = {
-    "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+    config.niri = {
+      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+    };
   };
-};
 
   systemd.user.services.niri = {
     overrideStrategy = "asDropin";
     enableDefaultPath = false;
   };
 
+  programs.firefox = {
+    enable = true;
+  };
+
   # Enable plasma and niri
   programs.niri.enable = true;
-  
+
 
   fonts = {
     enableDefaultPackages = true;
@@ -65,7 +69,7 @@
     defaultFonts = {
       sansSerif = [
         "Noto Sans"
-        "Noto Sans CJK JP" 
+        "Noto Sans CJK JP"
         "DejaVu Sans"
         "Noto Color Emoji"
       ];
