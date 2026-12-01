@@ -17,6 +17,14 @@
     ./services.nix
   ];
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      libusb1
+    ];
+  };
 
   networking.hostName = "mattisburg"; # Define your hostname.
   networking.nameservers = [ "192.168.188.77" "1.1.1.1" ];
@@ -61,7 +69,7 @@ hardware.bluetooth = {
   users.defaultUserShell = pkgs.zsh;
   users.users.mika = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel dialout" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
