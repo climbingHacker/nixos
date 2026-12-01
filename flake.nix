@@ -3,9 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "path:./nixpkgs";
-
-
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     # maintained fork of sodiboo/niri-flake: libdisplay-info assert fixed,
     # tracks github:niri-wm/niri main, own binary cache
     niri = {
@@ -35,17 +33,22 @@
         modules = [
           niri.nixosModules.niri
           ({ pkgs, ... }: {
-            nixpkgs.overlays = [ niri.overlays.niri ytm-player.overlays.default (import ./os-prober-btrfs.nix os-prober-btrfs) ];
+            nixpkgs.overlays = [
+              niri.overlays.niri
+              ytm-player.overlays.default
+              (import ./os-prober-btrfs.nix os-prober-btrfs)
+            ];
             programs.niri = {
               enable = true;
               package = pkgs.niri-unstable;   # main
             };
             environment.systemPackages = [
-              slick.packages.${pkgs.stdenv.hostPlatform.system}.default
+              (slick.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+                electronPackage = pkgs.electron_45;
+              })
               pkgs.ytm-player
             ];
-          })
-
+           })
 
           ./configuration.nix
         ];
