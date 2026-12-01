@@ -45,6 +45,32 @@
       fsType = "btrfs";
       options = [ "noatime" "compress=zstd" ];
     };
+  
+  fileSystems."/mnt/NAS/Medien" = {
+    device = "192.168.188.60:/Medien";
+    fsType = "nfs";
+    # Recommended options so boot doesn't hang if the server is offline:
+    options = [ "x-systemd.automount" "noauto" "x-systemd.idle-timeout=600" ];
+  };
+  fileSystems."/mnt/NAS/Multimedia" = {
+    device = "192.168.188.60:/Multimedia";
+    fsType = "nfs";
+    # Recommended options so boot doesn't hang if the server is offline:
+    options = [ "x-systemd.automount" "noauto" "x-systemd.idle-timeout=600" ];
+  };
+  fileSystems."/mnt/NAS/Container" = {
+    device = "192.168.188.60:/Container";
+    fsType = "nfs";
+    # Recommended options so boot doesn't hang if the server is offline:
+    options = [ "x-systemd.automount" "noauto" "x-systemd.idle-timeout=600" ];
+  };
+  fileSystems."/mnt/NAS/Backup" = {
+    device = "192.168.188.60:/Backup";
+    fsType = "nfs";
+    # Recommended options so boot doesn't hang if the server is offline:
+    options = [ "x-systemd.automount" "noauto" "x-systemd.idle-timeout=600" ];
+  };
+
   networking.networkmanager.ensureProfiles.profiles = {
   gfb-guests = {
         connection = {
