@@ -5,11 +5,13 @@ These are my(climbingHackers) personal nix configs.
 
 ```none
 /etc/nixos
-├── flake.nix                   # Flake inputs and nixosConfigurations.mattisburg
+├── flake.nix                   # main flake
 ├── configuration.nix           # everything else
 ├── hardware-configuration.nix  # Hardware specific config
+├── kde-plasma.nix              # modified plasma stuff from upstream nixpkgs
+├── vscode.nix                  # vscodium extension function for home dir
 ├── packages.nix                # System packages
-├── services.nix                # Services, firewall, and libinput
+├── services.nix                # Services, firewall etc.
 ├── user-env.nix                # user enviroment like DEs and stuff
 ├── os-prober-btrfs.nix         # os prober patching from AUR
 └── README.md

@@ -1,8 +1,8 @@
 { config, pkgs, lib, ... }: {
     options = {
         vscodium.extensions = lib.mkOption { default = []; };
-        vscodium.user = lib.mkOption { };     # <- Must be supplied
-        vscodium.homeDir = lib.mkOption { };  # <- Must be supplied
+        vscodium.user = lib.mkOption { };
+        vscodium.homeDir = lib.mkOption { };
         nixpkgs.latestPackages = lib.mkOption { default = []; };
     };
 
