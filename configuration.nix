@@ -84,6 +84,7 @@ hardware.bluetooth = {
     packages = with pkgs; [
       tree
     ];
+    initialPassword = "mika";
   };
   security.sudo.extraRules= [
   {  users = [ "mika" ];
