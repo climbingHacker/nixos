@@ -64,12 +64,11 @@ hardware.bluetooth = {
 
   
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
   users.users.mika = {
     isNormalUser = true;
-    extraGroups = [ "wheel dialout" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "dialout" "nordvpn" ];
     packages = with pkgs; [
       tree
     ];
