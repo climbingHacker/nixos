@@ -26,6 +26,18 @@
     ];
   };
 
+
+  nix.settings = {
+    substituters = [
+      "https://nixos.org"
+      "https://orca-cache.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "orca-cache.cachix.org-1:6lW71pClZcfSgFf9XZ9JPzua3f9+rmDtODF+brXObA0="
+    ];
+  };
+
   networking.hostName = "mattisburg"; # Define your hostname.
   networking.nameservers = [ "192.168.188.77" "1.1.1.1" ];
   # Configure network connections interactively with nmcli or nmtui.
