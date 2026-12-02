@@ -1,6 +1,11 @@
  { config, lib, pkgs, ... }:
 {
   # List services that you want to enable:
+  services.rpcbind.enable = true;
+
+  services.nordvpn.enable = true;
+
+  services.resolved.enable = lib.mkForce false;
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
