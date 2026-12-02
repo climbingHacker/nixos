@@ -68,15 +68,24 @@ Generated machine-specific setup:
 
 - `v4l2loopback` for OBS
 - polkit
-- `NIXOS_OZONE_WL` and `ELECTRON_OZONE_PLATFORM_HINT` for electro
-- XDG desktop portals (KDE and GTK), with GTK handling the file chooser
-  under niri
-- niri 
+- XDG desktop portals (KDE and GTK)
+- niri
 - Plasma 6 `kde-plasma.nix`
-- Font config imported from arch 
+- Font config imported from arch
 - Shell aliases
 
 ### `os-prober-btrfs.nix`
 
 AUR `os-prober-btrfs` patches applied on nix,
 to detect Btrfs installations.
+
+## Usage
+
+### if running nixos
+
+Copy the files to `/etc/nixos/` and change `system.stateVersion` accordingly. Then run `sudo nixos-rebuild switch --flake /etc/nixos` as root to apply the config future rebuilds can be done using the rebuild alias.
+
+### if running another linux distribution
+    - use a vm
+    - checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-nixos-vm`
+    - install nixos
