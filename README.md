@@ -80,6 +80,7 @@ AUR `os-prober-btrfs` patches applied on nix,
 to detect Btrfs installations.
 
 ## Usage
+Once booted up and logged in run either `niri-session` or `startplasma-wayland`
 
 ### if running nixos
 
@@ -87,5 +88,5 @@ Copy the files to `/etc/nixos/` and change `system.stateVersion` accordingly. Th
 
 ### if running another linux distribution
     - use a vm
-    - checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-nixos-vm`
+    - checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-mattisburg-vm`
     - install nixos
