@@ -5,13 +5,11 @@ These are my(climbingHackers) personal nix configs.
 
 ```none
 /etc/nixos
-├── flake.nix                   # main flake
+├── flake.nix                   # Flake inputs and nixosConfigurations.mattisburg
 ├── configuration.nix           # everything else
 ├── hardware-configuration.nix  # Hardware specific config
-├── kde-plasma.nix              # modified plasma stuff from upstream nixpkgs
-├── vscode.nix                  # vscodium extension function for home dir
 ├── packages.nix                # System packages
-├── services.nix                # Services, firewall etc.
+├── services.nix                # Services, firewall, and libinput
 ├── user-env.nix                # user enviroment like DEs and stuff
 ├── os-prober-btrfs.nix         # os prober patching from AUR
 └── README.md
@@ -82,6 +80,7 @@ AUR `os-prober-btrfs` patches applied on nix,
 to detect Btrfs installations.
 
 ## Usage
+Once booted up and logged in run either `niri-session`(WIP) or `startplasma-wayland`
 
 ### if running nixos
 
@@ -89,5 +88,5 @@ Copy the files to `/etc/nixos/` and change `system.stateVersion` accordingly. Th
 
 ### if running another linux distribution
     - use a vm
-    - checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-nixos-vm`
+    - checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-mattisburg-vm`
     - install nixos
