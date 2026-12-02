@@ -1,7 +1,6 @@
-# NixOS configuration — `mattisburg`
+# NixOS configurations
 
-Personal flake-based NixOS configuration for the host `mattisburg`.
-
+These are my(climbingHackers) personal nix configs.
 ## Repository structure
 
 ```none
