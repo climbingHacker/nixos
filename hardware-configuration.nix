@@ -4,7 +4,10 @@
 { config, lib, pkgs, modulesPath, ... }:
 
 {
+  imports = [ (modulesPath + "/virtualisation/qemu-vm.nix") ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   virtualisation.diskSize = 32768;
+  virtualisation.cores = 2;
+  virtualisation.memorySize = 2048;
 }
