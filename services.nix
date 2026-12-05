@@ -7,6 +7,10 @@
 
   services.resolved.enable = lib.mkForce false;
 
+  virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
+
+
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
   services.locate.enable = true;
