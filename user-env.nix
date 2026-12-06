@@ -2,7 +2,6 @@
 {
   imports = [
     ./kde-plasma.nix
-    ./vscode.nix
   ];
   vscodium.user = "mika";
   vscodium.homeDir = "/home/mika";
