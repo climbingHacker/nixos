@@ -27,7 +27,7 @@
       pkgs.xdg-desktop-portal-gtk
     ];
     config.niri = {
-      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
     };
   };
 
