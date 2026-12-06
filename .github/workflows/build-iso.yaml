@@ -1,0 +1,44 @@
+name: "Build Iso and vm"
+
+on:
+  workflow_dispatch: 
+
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build ISO
+        run: |
+          # build ISO
+          nix run nixpkgs#nixos-rebuild -- build-image --image-variant iso --flake .#mattisburg
+          ISO_PATH=$(echo result/iso/*.iso)
+          ISO_NAME=mattisburg-$(date -I)
+          mkdir -p dist
+          split -b 1900M -d "$ISO_PATH" "dist/${ISO_NAME}.part-" # github limit
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: build-${{ github.run_number }} # Or use a version tag/date
+          name: "Build #${{ github.run_number }}"
+          generate_release_notes: true
+          body: |
+            ### Reassembling the Images
+            Because GitHub limits release assets to 2 GiB, the image is split into parts. Download all parts and run:
+            ```bash
+            cat *.iso.part-* > nixos.iso
+            ```
+          files: |
+            dist/*
