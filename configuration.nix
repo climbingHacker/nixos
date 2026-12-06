@@ -15,6 +15,7 @@
     ./packages.nix
     ./user-env.nix
     ./services.nix
+    ./vscode.nix
   ];
 
   programs.nix-ld = {

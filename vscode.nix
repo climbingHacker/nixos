@@ -12,7 +12,7 @@
 
         system.activationScripts.fix-vscode-extensions = {
             text = ''
-                EXT_DIR=${config.vscodium.homeDir}/.vscode/extensions
+                EXT_DIR=${config.vscodium.homeDir}/.vscode-oss/extensions
                 mkdir -p $EXT_DIR
                 chown ${config.vscodium.user}:users $EXT_DIR
                 for x in ${lib.concatMapStringsSep " " toString config.vscodium.extensions}; do
