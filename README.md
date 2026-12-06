@@ -1,6 +1,7 @@
 # NixOS configurations
 
 These are my(climbingHackers) personal nix configs.
+
 ## Repository structure
 
 ```none
@@ -80,6 +81,7 @@ AUR `os-prober-btrfs` patches applied on nix,
 to detect Btrfs installations.
 
 ## Usage
+
 Once booted up and logged in run either `niri-session`(WIP) or `startplasma-wayland`
 
 ### if running nixos
@@ -87,6 +89,7 @@ Once booted up and logged in run either `niri-session`(WIP) or `startplasma-wayl
 Copy the files to `/etc/nixos/` and change `system.stateVersion` accordingly. Then run `sudo nixos-rebuild switch --flake /etc/nixos` as root to apply the config future rebuilds can be done using the rebuild alias.
 
 ### if running another linux distribution
-    - use a vm
-    - checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-mattisburg-vm`
-    - install nixos
+
+- use a vm
+- checkout the vm branch and run `nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-24.05 -I nixos-config=./configuration.nix` and then `./result/bin/run-mattisburg-vm`
+- install nixos
