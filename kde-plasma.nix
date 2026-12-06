@@ -41,6 +41,7 @@ in
       requiredPackages = [
         qtwayland # Hack? To make everything run on Wayland
         qtsvg # Needed to render SVG icons
+        qt6ct
 
         # Frameworks with globally loadable bits
         frameworkintegration # provides Qt plugin
@@ -109,7 +110,18 @@ in
         knewstuff
       ];
       optionalPackages =
-        [ ]
+        [
+          aurorae
+          (lib.getBin qttools)
+          dolphin-plugins
+          kconfig # required for xdg-terminal from xdg-utils
+          qtbase # for qtpaths which is required for xdg-mime from xdg-utils
+          breeze.qt5
+          #qt5
+          plasma-integration.qt5
+          kwayland-integration
+          kio-extras-kf5
+          ]
         ++ lib.optionals config.hardware.sensor.iio.enable [
           # This is required for autorotation in Plasma 6
           qtsensors
