@@ -7,6 +7,10 @@
 
   services.resolved.enable = lib.mkForce false;
 
+    services.printing = {
+    enable = true;
+  };
+
   virtualisation.waydroid.enable = true;
   virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
