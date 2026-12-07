@@ -38,7 +38,9 @@
 
     freecad kicad nixpkgs-master.orca-slicer jq openscad
     # other stuff
-    nixfmt ripgrep git wakatime-cli
+    nixfmt ripgrep git gh wakatime-cli
+    # latex
+    texliveMedium
   ];
   nixpkgs.config.allowUnfree = true;
 
