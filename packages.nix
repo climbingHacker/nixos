@@ -12,11 +12,11 @@
     zsh hyfetch fastfetch fzf direnv sshfs
     # Desktop Environment
     kdePackages.kwallet kdePackages.systemsettings kdePackages.plasma-login-manager kdePackages.xdg-desktop-portal-kde cliphist
-    waybar wl-clipboard hyprlock grim swappy rofi waypipe
+    waybar wl-clipboard hyprlock grim swappy rofi xwayland-satellite waypipe fnott
     # Basic utilities
-    alacritty kdePackages.dolphin firefox kdePackages.kate keepassxc calibre obs-studio libreoffice-qt go2rtc htop pavucontrol cups
+    alacritty kdePackages.dolphin firefox chromium kdePackages.kate keepassxc calibre obs-studio libreoffice-qt go2rtc htop pavucontrol cups
     # Communication
-    element-desktop thunderbird slack wireguard-tools
+    element-desktop fluffychat thunderbird slack wireguard-tools
 
     ######################
     # Development/Making #
@@ -39,6 +39,8 @@
     freecad kicad nixpkgs-master.orca-slicer jq openscad
     # other stuff
     nixfmt ripgrep git gh wakatime-cli
+    # deployment
+    podman podman-compose
     # latex
     texliveMedium
   ];
