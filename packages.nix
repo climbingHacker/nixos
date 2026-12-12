@@ -1,9 +1,16 @@
  { config, lib, pkgs, nixpkgs-master, ... }:
 {
   programs.appimage = {
-  enable = true;
-  binfmt = true;
-};
+    enable = true;
+    binfmt = true;
+  };
+  programs.firefox = {
+    enable = true;
+    autoConfig = ''
+      lockPref("browser.nova.enabled", false);
+      lockPref("browser.newtabpage.activity-stream.nova.enabled", false);
+    '';
+  };
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -14,13 +21,13 @@
     kdePackages.kwallet kdePackages.systemsettings kdePackages.plasma-login-manager kdePackages.xdg-desktop-portal-kde cliphist
     waybar wl-clipboard hyprlock grim swappy rofi xwayland-satellite waypipe fnott
     # Basic utilities
-    alacritty kdePackages.dolphin firefox chromium kdePackages.kate keepassxc libreoffice-qt go2rtc htop pavucontrol cups
+    alacritty kdePackages.dolphin chromium kdePackages.kate keepassxc libreoffice-qt go2rtc htop pavucontrol cups
     # Communication
     element-desktop fluffychat thunderbird slack wireguard-tools
 
     # other stuff
-    obs-studio calibre waydroid
-    ######################
+    obs-studio calibre waydroid krita
+    ######################t
     # Development/Making #
     ######################
 

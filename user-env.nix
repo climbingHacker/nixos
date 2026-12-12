@@ -35,9 +35,6 @@
     enableDefaultPath = false;
   };
 
-  programs.firefox = {
-    enable = true;
-  };
 
   # Enable plasma and niri
   programs.niri.enable = true;
