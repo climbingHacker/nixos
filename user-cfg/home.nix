@@ -4,7 +4,7 @@
   xdg.configFile = {
     "niri" = {
       source = pkgs.runCommand "niri-config-validated" {
-        nativeBuildInputs = [ pkgs.niri ];
+        nativeBuildInputs = [ pkgs.niri-unstable ];
       } ''
         niri validate --config ${./niri}/config.kdl
         cp -r ${./niri} $out
