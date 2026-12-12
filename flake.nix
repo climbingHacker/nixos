@@ -20,13 +20,13 @@
       flake = false;
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs =
-    { self, nixpkgs, nixpkgs-master, niri, slick, ytm-player, os-prober-btrfs, ... }:
+    { self, nixpkgs, nixpkgs-master, niri, slick, ytm-player, os-prober-btrfs, home-manager, ... }:
     {
       nixosConfigurations.mattisburg = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -60,7 +60,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; }; #If you want access to inputs in your home.nix
+              # extraSpecialArgs = { inherit inputs; }; #If you want access to inputs in your home.nix
               users.mika = ./user-cfg/home.nix; # replace <USERNAME> with your actual username
             };
           }
