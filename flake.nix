@@ -60,7 +60,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; }; #If you want access to inputs in your home.nix
+              # extraSpecialArgs = { inherit inputs; }; #If you want access to inputs in your home.nix
               users.mika = ./user-cfg/home.nix; # replace <USERNAME> with your actual username
             };
           }
