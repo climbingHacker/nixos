@@ -19,6 +19,10 @@
       url = "git+https://aur.archlinux.org/os-prober-btrfs?ref=HEAD";
       flake = false;
     };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -51,6 +55,15 @@
            })
 
           ./configuration.nix
+          home-manager.nixosModules.default
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; }; #If you want access to inputs in your home.nix
+              users.mika = ./user-cfg/home.nix; # replace <USERNAME> with your actual username
+            };
+          }
         ];
       };
     };

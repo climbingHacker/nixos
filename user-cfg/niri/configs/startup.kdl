@@ -1,0 +1,30 @@
+// Add lines like this to spawn processes at startup.
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+// Wallpaper (reads ~/.config/hypr/hyprpaper.conf).
+// spawn-at-startup "hyprpaper"
+
+// This line starts waybar, a commonly used bar for Wayland compositors.
+spawn-at-startup "waybar"
+
+spawn-at-startup "fnott"
+spawn-at-startup "kwalletd6"
+
+// To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
+// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
+spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
+spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+
+// Lock the screen when the lid closes (Hyprland: bind "switch:Lid Switch").
+// https://niri-wm.github.io/niri/Configuration:-Switch-Events
+switch-events {
+    lid-close { spawn "sh" "-c" "pidof hyprlock || hyprlock"; }
+}
+
+hotkey-overlay {
+    // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
+    // skip-at-startup
+}
