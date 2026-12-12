@@ -15,6 +15,10 @@ These are my(climbingHackers) personal nix configs.
 ├── os-prober-btrfs.nix         # os prober patching from AUR
 └── README.md
 ```
+## Screenshots
+![First  demo screenshot](demo/screenshot-1.png)
+![Second demo screenshot](demo/screenshot-2.png)
+
 
 ## What is in each file
 
