@@ -86,7 +86,7 @@ to detect Btrfs installations.
 
 ## Usage
 
-Once booted up and logged in run either `niri-session`(WIP) or `startplasma-wayland`
+Once booted up and logged in run either `niri-session` or `startplasma-wayland`
 
 ### if running nixos
 
